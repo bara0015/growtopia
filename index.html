@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d14">
+<title>BARSTORE — Growtopia Marketplace</title>
+<meta name="description" content="Marketplace Growtopia untuk jual beli BGL, DL, WL, dan mata uang lainnya.">
+<style>
+:root{--bg:#080c13;--panel:#101722;--panel2:#141e2b;--line:#233044;--muted:#91a0b5;--text:#f3f6fb;--cyan:#58e1d1;--lime:#b7f36b;--gold:#f4c96b;--danger:#ff747e;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#183044 0,transparent 36%),radial-gradient(ellipse at 0% 30%,#10242a 0,transparent 30%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+header{height:76px;border-bottom:1px solid #ffffff0e;background:#080c13d9;backdrop-filter:blur(18px);position:sticky;top:0;z-index:20}.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:1.4px;font-size:19px}.brand-mark{width:35px;height:35px;border-radius:11px;background:linear-gradient(135deg,var(--cyan),#68a7ff);display:grid;place-items:center;color:#061017;font-weight:1000;box-shadow:0 5px 24px #58e1d133}.brand-mark img{width:100%;height:100%;object-fit:contain;padding:3px;border-radius:inherit}.brand small{display:block;font-size:9px;letter-spacing:2.1px;color:var(--muted);font-weight:700;margin-top:-4px}.navlinks{display:flex;gap:28px;color:#aab6c7;font-size:13px}.navlinks a:hover{color:var(--cyan)}.nav-actions{display:flex;align-items:center;gap:10px}.btn{border:1px solid var(--line);background:#172231;color:var(--text);padding:10px 16px;border-radius:11px;font-weight:750;font-size:13px;transition:.2s}.btn:hover{transform:translateY(-2px);border-color:#4b7180}.btn.primary{background:linear-gradient(135deg,var(--cyan),#80edc1);border:0;color:#07131a;box-shadow:0 8px 24px #58e1d126}.btn.ghost{background:transparent}.mobile-menu{display:none}
+.hero{padding:76px 0 50px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px}.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid #58e1d13d;background:#58e1d10d;color:var(--cyan);padding:7px 11px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}.pulse{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}h1{font-size:clamp(42px,6vw,68px);line-height:1.04;letter-spacing:-2.8px;margin:20px 0 16px;max-width:660px}h1 span{background:linear-gradient(100deg,var(--cyan),var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:520px;color:#9eacc0;font-size:16px;line-height:1.8}.hero-buttons{display:flex;gap:12px;margin-top:27px;flex-wrap:wrap}.trust{display:flex;gap:22px;margin-top:32px;color:#8796aa;font-size:11px}.trust b{color:#e8eef6;font-size:14px;display:block}.showcase{position:relative;min-height:380px;display:grid;place-items:center}.orb{position:absolute;width:290px;height:290px;border-radius:50%;background:radial-gradient(circle,#58e1d126,transparent 68%);filter:blur(8px)}.coin-stack{position:relative;width:min(100%,390px);height:310px;border:1px solid #ffffff14;border-radius:26px;background:linear-gradient(145deg,#172433e8,#0d141e);box-shadow:0 30px 90px #0008;overflow:hidden;padding:25px}.coin-stack:before{content:"";position:absolute;width:240px;height:240px;border:1px solid #58e1d11e;border-radius:50%;right:-75px;top:-100px;box-shadow:0 0 0 30px #58e1d109,0 0 0 60px #58e1d106}.showcase-top{display:flex;justify-content:space-between;color:#8293a8;font-size:11px;letter-spacing:1px}.bigcoin{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff4b4,#e9b94e 38%,#9d6424 75%,#f3d477);border:8px solid #f6d879;box-shadow:0 15px 45px #e9b94e35,inset 0 0 0 3px #9a6b2c;color:#583b15;font-size:34px;font-weight:1000;text-shadow:0 1px #fff8}.coin-label{position:absolute;bottom:22px;left:25px;color:#91a1b5;font-size:11px}.coin-label strong{display:block;color:#f5f8fc;font-size:18px}.float-tag{position:absolute;padding:10px 13px;border:1px solid #ffffff18;background:#111b27;border-radius:12px;box-shadow:0 12px 30px #0006;font-size:12px}.float-tag strong{color:var(--lime)}.tag-one{right:-7px;top:47px}.tag-two{left:-12px;bottom:47px}
+.stats{border-block:1px solid #ffffff0e;background:#0c121b99}.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);padding:20px 0}.stat{padding:6px 22px;border-right:1px solid #ffffff12}.stat:first-child{padding-left:0}.stat:last-child{border:0}.stat b{font-size:19px}.stat span{display:block;color:#8392a7;font-size:11px;margin-top:2px}
+.section{padding:66px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:24px}.kicker{color:var(--cyan);font-size:10px;font-weight:850;letter-spacing:1.7px;text-transform:uppercase}.section h2{font-size:30px;letter-spacing:-.8px;margin:5px 0 0}.sub{color:#8d9cb0;font-size:13px;margin:5px 0 0}.filters{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#111a26;color:#9caabd;padding:8px 13px;border-radius:99px;font-size:11px;font-weight:750}.chip.active,.chip:hover{color:var(--cyan);border-color:#58e1d166;background:#58e1d10e}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.product{border:1px solid #ffffff12;background:linear-gradient(150deg,#131e2a,#0e151f);border-radius:17px;padding:18px;transition:.22s;position:relative;overflow:hidden}.product:hover{transform:translateY(-4px);border-color:#58e1d14d;box-shadow:0 18px 45px #0004}.product-top{display:flex;justify-content:space-between;align-items:center}.currency-icon{width:68px;height:68px;border-radius:16px;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#243b50,#101b28 72%);border:1px solid #ffffff20;box-shadow:0 8px 24px #0005,inset 0 1px #ffffff12;overflow:hidden}.currency-icon img{width:100%;height:100%;object-fit:contain;padding:3px;image-rendering:pixelated;filter:drop-shadow(0 4px 5px #0007)}.currency-icon .currency-tag{position:absolute;bottom:3px;right:5px;font-size:8px;font-weight:900;letter-spacing:.5px;color:#fff;background:#07111dcc;padding:2px 4px;border-radius:4px}.stock{font-size:10px;color:#9eacbd;background:#ffffff09;padding:5px 8px;border-radius:7px}.product h3{font-size:16px;margin:17px 0 2px}.product .desc{color:#8594a8;font-size:11px}.price-row{display:flex;align-items:end;justify-content:space-between;margin-top:18px;padding-top:14px;border-top:1px solid #ffffff10}.price{font-size:19px;font-weight:900}.price small{display:block;font-size:10px;color:#8291a5;font-weight:500}.product .btn{padding:8px 12px;font-size:11px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{border:1px solid #ffffff12;background:#101823;border-radius:16px;padding:22px}.step-no{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#58e1d11a;color:var(--cyan);font-size:12px;font-weight:900}.step h3{font-size:15px;margin:15px 0 5px}.step p{font-size:12px;color:#8d9cb0;margin:0;line-height:1.7}
+.sell-banner{border:1px solid #58e1d12b;background:linear-gradient(110deg,#10232b,#111b27 65%,#18251e);border-radius:22px;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:24px}.sell-banner h2{margin:0 0 6px;font-size:24px}.sell-banner p{margin:0;color:#91a0b4;font-size:12px}
+footer{border-top:1px solid #ffffff12;padding:28px 0;color:#8290a4;font-size:11px}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.foot strong{color:#eaf0f7;letter-spacing:1px}
+.modal-backdrop{position:fixed;inset:0;background:#03060bd9;backdrop-filter:blur(8px);z-index:50;display:none;place-items:center;padding:20px}.modal-backdrop.show{display:grid}.modal{width:min(430px,100%);border:1px solid #ffffff1b;border-radius:20px;background:#101925;box-shadow:0 30px 100px #000b;padding:25px;position:relative}.modal h2{font-size:22px;margin:0 0 5px}.modal p{font-size:12px;color:#8e9db1;margin:0 0 20px}.close{position:absolute;right:17px;top:14px;border:0;background:transparent;color:#aab7c8;font-size:22px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:11px;color:#a5b2c4;font-weight:700}.field input,.field select{width:100%;border:1px solid #2a394c;border-radius:10px;padding:11px 12px;background:#0b121b;color:#f4f7fb;outline:none}.field input:focus,.field select:focus{border-color:var(--cyan)}.full{width:100%;margin-top:12px}.switch{font-size:11px;color:#8e9db1;text-align:center;margin-top:16px}.switch a{color:var(--cyan);font-weight:800}.notice{font-size:10px;color:#8291a5;background:#ffffff08;border-radius:9px;padding:10px;margin-top:12px;line-height:1.6}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#e8fff8;color:#092019;padding:11px 16px;border-radius:11px;font-size:12px;font-weight:800;z-index:70;transition:.25s;box-shadow:0 10px 40px #0006}.toast.show{opacity:1;transform:translate(-50%,0)}
+.user-pill{font-size:11px;color:var(--cyan);border:1px solid #58e1d144;border-radius:9px;padding:8px 10px;display:none}.empty{grid-column:1/-1;text-align:center;padding:35px;color:#8797ab;border:1px dashed #2a394c;border-radius:15px}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:55px}.showcase{min-height:320px}.navlinks{display:none}.product-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.wrap{width:min(100% - 28px,1160px)}header{height:66px}.brand{font-size:16px}.nav-actions .btn{padding:8px 11px;font-size:11px}.hero{padding:48px 0 35px;gap:12px}h1{font-size:43px;letter-spacing:-2px}.hero p{font-size:14px}.showcase{min-height:290px}.coin-stack{height:270px}.bigcoin{width:125px;height:125px}.tag-one{right:-4px}.tag-two{left:-4px}.stats-grid{grid-template-columns:repeat(2,1fr);gap:14px}.stat{border:0;padding:4px 8px!important}.section{padding:48px 0}.section-head{align-items:start;flex-direction:column}.product-grid,.how{grid-template-columns:1fr}.sell-banner{align-items:start;flex-direction:column;padding:23px}.foot{align-items:start;flex-direction:column}}
+/* Ikon aset BARSTORE dibuat sebagai ilustrasi pixel-art tertanam; tidak memerlukan file gambar eksternal. */
+
+/* BARSTORE motion system: subtle entrance, scroll reveal, and modal transitions */
+@keyframes BARSTOREPageIn{from{opacity:0;transform:translateY(10px);filter:blur(3px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes BARSTOREReveal{from{opacity:0;transform:translate3d(0,26px,0);filter:blur(2px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+@keyframes BARSTOREModalIn{from{opacity:0;transform:translateY(18px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+body{animation:BARSTOREPageIn .75s cubic-bezier(.2,.7,.2,1) both}
+.reveal-on-scroll{opacity:0;transform:translate3d(0,30px,0) scale(.975);filter:blur(3px);transition:opacity .68s cubic-bezier(.2,.7,.2,1),transform .68s cubic-bezier(.2,.7,.2,1),filter .68s ease;will-change:opacity,transform}
+.reveal-on-scroll.is-visible{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+.reveal-stagger>*{transition-delay:var(--reveal-delay,0ms)}
+.product.reveal-on-scroll{transition-duration:.65s}
+.product:hover{transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s,box-shadow .28s}
+.modal-backdrop.show{animation:BARSTOREBackdropIn .24s ease both}
+@keyframes BARSTOREBackdropIn{from{opacity:0}to{opacity:1}}
+.modal-backdrop.show .modal{animation:BARSTOREModalIn .32s cubic-bezier(.2,.8,.2,1) both}
+.btn,.chip,.navlinks a,.brand-mark{transition:color .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s cubic-bezier(.2,.8,.2,1)}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal-on-scroll{opacity:1!important;transform:none!important;filter:none!important}}
+
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#"><span class="brand-mark" aria-hidden="true"><img id="siteLogo" alt="Logo BARSTORE" hidden><svg id="defaultLogo" viewBox="0 0 24 24" width="21" height="21" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 10V7a5 5 0 0 1 10 0v3" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="4" y="10" width="16" height="11" rx="3" fill="currentColor"/><circle cx="12" cy="15" r="1.5" fill="#07131a"/><path d="M12 16v2" stroke="#07131a" stroke-width="1.5" stroke-linecap="round"/></svg></span><span>BARSTORE<small>GROWTOPIA MARKETPLACE</small></span></a>
+<nav class="navlinks"><a href="#market">Marketplace</a><a href="#cara-kerja">Cara kerja</a><a href="#jual">Jual aset</a></nav>
+<div class="nav-actions"><span class="user-pill" id="userPill"></span><button class="btn ghost" id="loginBtn" onclick="openAuth('login')">Masuk</button><button class="btn primary" id="registerBtn" onclick="openAuth('register')">Daftar</button><button class="btn ghost" id="logoutBtn" style="display:none" onclick="logout()">Keluar</button></div>
+</div></header>
+<main>
+<section class="wrap hero">
+<div><div class="eyebrow"><span class="pulse"></span> Marketplace Growtopia</div><h1>Trade smart.<br><span>Play bigger.</span></h1><p>Tempat praktis untuk menemukan penawaran BGL, DL, dan mata uang Growtopia lainnya. Cek listing, bandingkan harga, lalu lanjutkan transaksi dengan alur yang jelas.</p>
+<div class="hero-buttons"><a class="btn primary" href="#market">Jelajahi market ↗</a><button class="btn" onclick="requireLogin('buat listing')">Mulai jual aset</button></div>
+<div class="trust"><div><b>3 aset utama</b> BGL · DL · WL</div><div><b>Member area</b> Login untuk transaksi</div><div><b>BARSTORE</b> Built for traders</div></div></div>
+<div class="showcase"><div class="orb"></div><div class="coin-stack"><div class="showcase-top"><span>BARSTORE / ASSET SPOTLIGHT</span><span>● LIVE MARKET</span></div><div class="bigcoin">BGL</div><div class="coin-label">GROWTOPIA CURRENCY<strong>Build your inventory.</strong></div></div><div class="float-tag tag-one">Market pick <strong>✦ BGL</strong></div><div class="float-tag tag-two">Trade with clarity <strong>↗</strong></div></div>
+</section>
+<div class="stats"><div class="wrap stats-grid"><div class="stat"><b>Marketplace</b><span>Listing aset Growtopia</span></div><div class="stat"><b>Member only</b><span>Akses transaksi dengan akun</span></div><div class="stat"><b>Multi payment</b><span>QRIS, e-wallet, bank</span></div><div class="stat"><b>BARSTORE</b><span>Simple. Clear. Secure-minded.</span></div></div></div>
+<section class="wrap section" id="market">
+<div class="section-head"><div><div class="kicker">Browse listings</div><h2>Marketplace</h2><p class="sub">Pilih aset yang sedang kamu cari.</p><p class="sub" style="font-size:10px;margin-top:5px">Ikon lock tampil langsung dari aset vektor internal BARSTORE.</p></div><div class="filters"><button class="chip active" data-filter="all">Semua</button><button class="chip" data-filter="BGL">BGL</button><button class="chip" data-filter="DL">DL</button><button class="chip" data-filter="WL">WL</button></div></div>
+<div class="product-grid" id="productGrid"></div>
+</section>
+<section class="wrap section" id="cara-kerja"><div class="section-head"><div><div class="kicker">Simple flow</div><h2>Transaksi tanpa ribet.</h2><p class="sub">Alur singkat agar pembeli dan penjual tahu langkah berikutnya.</p></div></div>
+<div class="how"><div class="step"><div class="step-no">01</div><h3>Buat akun</h3><p>Daftar atau masuk untuk membuka fitur transaksi dan mengelola aktivitas marketplace.</p></div><div class="step"><div class="step-no">02</div><h3>Pilih listing</h3><p>Lihat jenis aset, jumlah, dan harga. Pastikan detail penawaran sesuai sebelum melanjutkan.</p></div><div class="step"><div class="step-no">03</div><h3>Konfirmasi transaksi</h3><p>Pilih metode pembayaran yang disepakati dan lakukan konfirmasi dengan penjual.</p></div></div>
+</section>
+<section class="wrap section" id="jual"><div class="sell-banner"><div><div class="kicker">For sellers</div><h2>Punya stok BGL atau DL?</h2><p>Pasang penawaran dan tampilkan asetmu di BARSTORE marketplace.</p></div><button class="btn primary" onclick="requireLogin('pasang listing')">Pasang listing ↗</button></div></section>
+</main>
+<footer><div class="wrap foot"><div><strong>BARSTORE</strong><div>Independent Growtopia marketplace concept.</div></div><div>Growtopia is a trademark of its respective owner. BARSTORE is not affiliated with or endorsed by Ubisoft.</div><div>© 2026 BARSTORE</div></div></footer>
+
+<div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle" onclick="backdropClose(event,'authModal')"><div class="modal"><button class="close" onclick="closeModal('authModal')">×</button><div class="kicker">BARSTORE MEMBER</div><h2 id="authTitle">Selamat datang.</h2><p id="authDesc">Masuk untuk melanjutkan ke marketplace.</p><form id="authForm" onsubmit="submitAuth(event)"><div class="field" id="nameField" style="display:none"><label>Nama tampilan</label><input id="authName" autocomplete="nickname" placeholder="Nama kamu"></div><div class="field"><label>Email</label><input id="authEmail" type="email" required autocomplete="email" placeholder="nama@email.com"></div><div class="field"><label>Password</label><input id="authPassword" type="password" minlength="6" required autocomplete="current-password" placeholder="Minimal 6 karakter"></div><button class="btn primary full" id="authSubmit" type="submit">Masuk ke BARSTORE</button></form><div class="switch" id="authSwitch">Belum punya akun? <a href="#" onclick="openAuth('register');return false">Daftar sekarang</a></div><div class="notice">Demo tampilan: akun disimpan di browser perangkat ini. Untuk website publik, autentikasi perlu dipindahkan ke backend yang aman.</div></div></div>
+<div class="modal-backdrop" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderTitle" onclick="backdropClose(event,'orderModal')"><div class="modal"><button class="close" onclick="closeModal('orderModal')">×</button><div class="kicker">ORDER REQUEST</div><h2 id="orderTitle">Konfirmasi minat</h2><p id="orderDesc"></p><div class="field"><label>Metode pembayaran pilihan</label><select id="payment"><option>QRIS</option><option>DANA</option><option>GoPay</option><option>Transfer bank</option></select></div><div class="notice">Nomor WhatsApp toko belum diatur. Pesanan ini hanya simulasi dan belum mengirim pembayaran atau menghubungi penjual.</div><button class="btn primary full" onclick="confirmOrder()">Simpan permintaan (demo)</button></div></div>
+<div class="toast" id="toast"></div>
+<script>
+/* =========================================================
+   BARSTORE — PUSAT PENGATURAN FOTO & LOGO
+   Ubah URL di bagian ini saja. Bisa pakai URL gambar online
+   atau nama file lokal, misalnya: "images/logo.png".
+   Kosongkan logoUrl ("") untuk memakai logo gembok bawaan.
+   ========================================================= */
+const BARSTORE_MEDIA = {
+  logoUrl: '', // LINE 83: GANTI LOGO HEADER DI SINI
+  bglImage: 'https://github.com/bara0015/growtopia/blob/main/bgl.jpg?raw=true', // LINE 84: FOTO BGL
+  dlImage:  'https://github.com/bara0015/growtopia/blob/main/10aaad952fa320f52316bba1b8c66332.jpg?raw=true', // LINE 85: FOTO DL
+  wlImage:  'https://github.com/bara0015/growtopia/blob/main/110-1106058_lock-png.png?raw=true',  // LINE 86: FOTO WL
+  spotlightImage: '' // LINE 87: FOTO BESAR HERO (kosong = tampilan BGL teks)
+};
+
+const listings=[
+ {id:1,type:'BGL',name:'Blue Gem Lock',amount:'1 BGL',price:125000,stock:'Ready stock',desc:'Blue Gem Lock · Digital currency'},
+ {id:2,type:'DL',name:'Diamond Lock',amount:'100 DL',price:95000,stock:'Ready stock',desc:'Diamond Lock · Bundle 100 DL'},
+ {id:3,type:'WL',name:'World Lock',amount:'1.000 WL',price:85000,stock:'Ready stock',desc:'World Lock · Bundle 1.000 WL'},
+ {id:4,type:'BGL',name:'Blue Gem Lock',amount:'5 BGL',price:610000,stock:'By request',desc:'Blue Gem Lock · Bundle 5 BGL'},
+ {id:5,type:'DL',name:'Diamond Lock',amount:'50 DL',price:49000,stock:'Ready stock',desc:'Diamond Lock · Bundle 50 DL'},
+ {id:6,type:'WL',name:'World Lock',amount:'500 WL',price:44000,stock:'Ready stock',desc:'World Lock · Bundle 500 WL'}
+];
+const currencyImages={
+  BGL:BARSTORE_MEDIA.bglImage,
+  DL:BARSTORE_MEDIA.dlImage,
+  WL:BARSTORE_MEDIA.wlImage
+};
+function applyBrandMedia(){
+  const logo=document.getElementById('siteLogo');
+  const fallback=document.getElementById('defaultLogo');
+  if(logo && BARSTORE_MEDIA.logoUrl.trim()){
+    logo.src=BARSTORE_MEDIA.logoUrl;
+    logo.hidden=false;
+    fallback.hidden=true;
+    logo.onerror=()=>{logo.hidden=true;fallback.hidden=false;};
+  }
+  const spotlight=document.querySelector('.bigcoin');
+  if(spotlight && BARSTORE_MEDIA.spotlightImage.trim()){
+    const img=document.createElement('img');
+    img.src=BARSTORE_MEDIA.spotlightImage;
+    img.alt='Growtopia currency spotlight';
+    img.style.cssText='width:100%;height:100%;object-fit:contain;padding:12px;image-rendering:pixelated';
+    img.onerror=()=>img.remove();
+    spotlight.textContent='';
+    spotlight.appendChild(img);
+  }
+}
+let currentFilter='all', selectedListing=null, authMode='login';
+const rupiah=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+function renderProducts(){
+ const grid=document.getElementById('productGrid');if(!grid)return;
+ const data=listings.filter(x=>currentFilter==='all'||x.type===currentFilter);
+ grid.innerHTML=data.map(x=>`<article class="product reveal-on-scroll"><div class="product-top"><div class="currency-icon ${x.type.toLowerCase()}"><img src="${currencyImages[x.type]}" alt="Ikon ${x.name}" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="currency-tag">${x.type}</span></div><span class="stock">● ${x.stock}</span></div><h3>${x.name}</h3><div class="desc">${x.desc}</div><div class="price-row"><div class="price">${rupiah(x.price)}<small>${x.amount}</small></div><button class="btn" type="button" onclick="buy(${x.id})">Detail ↗</button></div></article>`).join('')||'<div class="empty">Belum ada listing untuk kategori ini.</div>';
+ observeReveal(grid.querySelectorAll('.reveal-on-scroll'));
+}
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('active'));b.classList.add('active');currentFilter=b.dataset.filter;renderProducts()}));
+function storageGet(key,fallback=null){try{const raw=localStorage.getItem(key);return raw===null?fallback:JSON.parse(raw)}catch(err){console.warn('BARSTORE storage read failed:',err);return fallback}}
+function storageSet(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(err){console.error('BARSTORE storage write failed:',err);toast('Penyimpanan browser tidak tersedia atau penuh.');return false}}
+function getUser(){const u=storageGet('BARSTORE_user');return u&&typeof u==='object'&&typeof u.email==='string'&&typeof u.name==='string'?u:null}
+function updateNav(){const u=getUser();const login=document.getElementById('loginBtn'),register=document.getElementById('registerBtn'),logoutBtn=document.getElementById('logoutBtn'),pill=document.getElementById('userPill');if(!login||!register||!logoutBtn||!pill)return;login.style.display=u?'none':'';register.style.display=u?'none':'';logoutBtn.style.display=u?'':'none';pill.style.display=u?'':'none';pill.textContent=u?'◉ '+u.name:''}
+function openAuth(mode){authMode=mode==='register'?'register':'login';const reg=authMode==='register';document.getElementById('authTitle').textContent=reg?'Buat akun BARSTORE.':'Selamat datang.';document.getElementById('authDesc').textContent=reg?'Daftar untuk mulai menjelajahi marketplace.':'Masuk untuk melanjutkan ke marketplace.';document.getElementById('nameField').style.display=reg?'grid':'none';document.getElementById('authName').required=reg;document.getElementById('authPassword').autocomplete=reg?'new-password':'current-password';document.getElementById('authSubmit').textContent=reg?'Buat akun':'Masuk ke BARSTORE';document.getElementById('authSwitch').innerHTML=reg?'Sudah punya akun? <a href="#" onclick="openAuth(\'login\');return false">Masuk</a>':'Belum punya akun? <a href="#" onclick="openAuth(\'register\');return false">Daftar sekarang</a>';showModal('authModal')}
+let lastFocusedElement=null;
+function showModal(id){const el=document.getElementById(id);if(!el)return;lastFocusedElement=document.activeElement;el.classList.add('show');document.body.style.overflow='hidden';const focusable=el.querySelector('input,select,button');if(focusable)focusable.focus()}
+function closeModal(id){const el=document.getElementById(id);if(!el)return;el.classList.remove('show');if(!document.querySelector('.modal-backdrop.show'))document.body.style.overflow='';if(lastFocusedElement&&typeof lastFocusedElement.focus==='function')lastFocusedElement.focus()}
+function backdropClose(e,id){if(e.target&&e.target.id===id)closeModal(id)}
+function submitAuth(e){e.preventDefault();const email=document.getElementById('authEmail').value.trim().toLowerCase(),pass=document.getElementById('authPassword').value;if(!email||pass.length<6)return toast('Periksa email dan password (minimal 6 karakter).');const users=storageGet('BARSTORE_users',{});if(!users||typeof users!=='object'||Array.isArray(users))return toast('Data akun lokal rusak. Hapus data demo lalu daftar kembali.');if(authMode==='register'){if(Object.prototype.hasOwnProperty.call(users,email))return toast('Email sudah terdaftar di demo ini.');const name=document.getElementById('authName').value.trim()||email.split('@')[0];users[email]={name,password:pass};if(!storageSet('BARSTORE_users',users))return;if(!storageSet('BARSTORE_user',{name,email}))return;toast('Akun demo berhasil dibuat.')}else{const account=users[email];if(!account||account.password!==pass)return toast('Email atau password tidak cocok.');if(!storageSet('BARSTORE_user',{name:String(account.name||email.split('@')[0]),email}))return;toast('Berhasil masuk.')}document.getElementById('authForm').reset();closeModal('authModal');updateNav()}
+function logout(){try{localStorage.removeItem('BARSTORE_user')}catch(err){console.error(err);return toast('Tidak dapat menghapus sesi dari browser.')}updateNav();toast('Kamu sudah keluar.')}
+function requireLogin(action){if(!getUser()){openAuth('login');toast('Masuk atau daftar untuk '+action+'.');return false}toast('Akses '+action+' terbuka untuk akun demo.');return true}
+function buy(id){if(!requireLogin('melihat detail transaksi'))return;selectedListing=listings.find(x=>x.id===Number(id));if(!selectedListing)return toast('Listing tidak ditemukan.');document.getElementById('orderTitle').textContent='Minat '+selectedListing.amount;document.getElementById('orderDesc').textContent=selectedListing.name+' · '+rupiah(selectedListing.price);showModal('orderModal')}
+function confirmOrder(){if(!selectedListing)return toast('Pilih listing terlebih dahulu.');if(!getUser()){closeModal('orderModal');return openAuth('login')}const p=document.getElementById('payment').value;closeModal('orderModal');selectedListing=null;toast('Permintaan demo disimpan · '+p)}
+let toastTimer;function toast(msg){const t=document.getElementById('toast');if(!t)return;t.textContent=String(msg);t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const open=document.querySelector('.modal-backdrop.show');if(open)closeModal(open.id)}});
+
+// Scroll reveal observer. Elements spawn into view and fade out again when scrolled away.
+const revealObserver = ('IntersectionObserver' in window) ? new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{entry.target.classList.toggle('is-visible',entry.isIntersecting)})
+},{threshold:0.12,rootMargin:'0px 0px -35px 0px'}) : null;
+function observeReveal(nodes){
+  if(!nodes)return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){nodes.forEach(el=>el.classList.add('is-visible'));return;}
+  nodes.forEach((el,i)=>{
+    if(el.dataset.revealReady)return;
+    el.dataset.revealReady='1';
+    if(revealObserver){el.classList.add('reveal-on-scroll');revealObserver.observe(el)}else{el.classList.add('is-visible')}
+  });
+}
+function initMotion(){
+  const targets=document.querySelectorAll('.hero > *, .stats-grid > *, .section-head, .how > *, .sell-banner, footer .foot > *, .product-grid .product');
+  observeReveal(targets);
+  document.querySelectorAll('.how,.stats-grid,.product-grid').forEach(group=>{
+    group.classList.add('reveal-stagger');
+    [...group.children].forEach((child,i)=>child.style.setProperty('--reveal-delay',`${Math.min(i*90,360)}ms`));
+  });
+  // Native smooth anchor scrolling is retained; IntersectionObserver controls reveal state in both directions.
+}
+
+applyBrandMedia();initMotion();renderProducts();updateNav();
+</script>
+</body></html>
